@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Изучите основы Git за 5 минут! Простое и понятное руководство по системе контроля версий с примерами команд и практическими советами.">
+    <meta name="keywords" content="git, github, система контроля версий, программирование, обучение, tutorial, руководство">
+    <meta name="author" content="Git Guide">
+    <meta property="og:title" content="Git за 5 минут - Изучи Git легко">
+    <meta property="og:description" content="Освой систему контроля версий за 5 минут с интерактивным гидом">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/667eea/ffffff?text=Git+Guide">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Git за 5 минут">
+    <meta name="twitter:description" content="Освой систему контроля версий за 5 минут">
+    <title>Git за 5 минут - Изучи Git легко</title>
+    
+    <!-- Custom Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='fav1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%236366f1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='50' fill='url(%23fav1)' stroke='rgba(255,255,255,0.3)' stroke-width='2'/%3E%3Cg stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 35 L50 55 L30 75'/%3E%3Cpath d='M70 35 L90 55 L70 75'/%3E%3Cline x1='50' y1='55' x2='70' y2='55' stroke-width='3'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='35' cy='85' r='4'/%3E%3Ccircle cx='60' cy='85' r='4'/%3E%3Ccircle cx='85' cy='85' r='4'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='fav1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%236366f1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='50' fill='url(%23fav1)' stroke='rgba(255,255,255,0.3)' stroke-width='2'/%3E%3Cg stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 35 L50 55 L30 75'/%3E%3Cpath d='M70 35 L90 55 L70 75'/%3E%3Cline x1='50' y1='55' x2='70' y2='55' stroke-width='3'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='35' cy='85' r='4'/%3E%3Ccircle cx='60' cy='85' r='4'/%3E%3Ccircle cx='85' cy='85' r='4'/%3E%3C/g%3E%3C/svg%3E">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@11/dist/framer-motion.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .code-block {
+            position: relative;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            overflow: hidden;
+        }
+        .code-block code {
+            display: block;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            color: #24292e;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: inherit;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #0366d6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+        .code-block:hover .copy-btn {
+            opacity: 1;
+        }
+        .copy-btn:hover {
+            background: #0256cc;
+            transform: scale(1.05);
+        }
+        .copy-btn:active {
+            background: #28a745;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section {
+            animation-delay: 0.1s;
+        }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Language Switcher -->
+    <div class="lang-switcher fixed top-4 right-4 z-50">
+        <div class="bg-white rounded-lg shadow-lg p-2 flex space-x-2">
+            <button onclick="changeLanguage('ru')" class="lang-btn px-3 py-1 rounded text-sm font-medium transition-colors" data-lang="ru">RU</button>
+            <button onclick="changeLanguage('uz')" class="lang-btn px-3 py-1 rounded text-sm font-medium transition-colors" data-lang="uz">UZ</button>
+            <button onclick="changeLanguage('en')" class="lang-btn px-3 py-1 rounded text-sm font-medium transition-colors" data-lang="en">EN</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <div class="custom-git-icon mb-8">
+                    <svg width="140" height="140" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="mx-auto opacity-95 hover:opacity-100 transition-all duration-500 transform hover:scale-105">
+                        <defs>
+                            <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                <stop offset="30%" style="stop-color:#f8fafc;stop-opacity:0.95" />
+                                <stop offset="70%" style="stop-color:#e2e8f0;stop-opacity:0.9" />
+                                <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="branchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.8" />
+                            </linearGradient>
+                            <filter id="heroGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                <feMerge> 
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <filter id="innerShadow">
+                                <feOffset dx="0" dy="2"/>
+                                <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+                                <feFlood flood-color="#000000" flood-opacity="0.1"/>
+                                <feComposite in2="offset-blur" operator="in"/>
+                                <feMerge> 
+                                    <feMergeNode/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Внешнее свечение -->
+                        <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.1)" filter="url(#heroGlow)"/>
+                        
+                        <!-- Основной круг -->
+                        <circle cx="60" cy="60" r="48" fill="url(#heroGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="2" filter="url(#innerShadow)"/>
+                        
+                        <!-- Git ветки (более стильные) -->
+                        <g stroke="url(#branchGrad)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Левая ветка -->
+                            <path d="M30 35 L50 55 L30 75" opacity="0.9"/>
+                            <!-- Правая ветка -->
+                            <path d="M70 35 L90 55 L70 75" opacity="0.9"/>
+                            <!-- Центральная линия -->
+                            <line x1="50" y1="55" x2="70" y2="55" opacity="0.7" stroke-width="3"/>
+                        </g>
+                        
+                        <!-- Коммиты (более красивые точки) -->
+                        <g fill="rgba(255,255,255,0.9)">
+                            <circle cx="35" cy="85" r="4" filter="url(#innerShadow)"/>
+                            <circle cx="60" cy="85" r="4" filter="url(#innerShadow)"/>
+                            <circle cx="85" cy="85" r="4" filter="url(#innerShadow)"/>
+                        </g>
+                        
+                        <!-- Соединительные линии между коммитами -->
+                        <g stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none">
+                            <line x1="39" y1="85" x2="56" y2="85"/>
+                            <line x1="64" y1="85" x2="81" y2="85"/>
+                        </g>
+                        
+                        <!-- Декоративные элементы -->
+                        <g fill="rgba(255,255,255,0.3)">
+                            <circle cx="25" cy="25" r="2" opacity="0.6"/>
+                            <circle cx="95" cy="25" r="2" opacity="0.6"/>
+                            <circle cx="25" cy="95" r="2" opacity="0.6"/>
+                            <circle cx="95" cy="95" r="2" opacity="0.6"/>
+                        </g>
+                    </svg>
+                </div>
+                <h1 class="hero-title text-5xl md:text-7xl font-bold mb-6" data-key="hero.title">Изучи Git легко</h1>
+                <p class="hero-subtitle text-xl md:text-2xl mb-8 opacity-90" data-key="hero.subtitle">Освой систему контроля версий за 5 минут</p>
+                <button onclick="scrollToSection('what-is-git')" class="btn bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+                    <span data-key="hero.button">Начать изучение</span>
+                    <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-gray-50 to-transparent"></div>
+    </section>
+
+    <div class="container mx-auto px-6 py-12">
+        <!-- What is Git Section -->
+        <section id="what-is-git" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fas fa-history text-6xl text-purple-600 mb-6"></i>
+                <h2 class="section-title text-4xl font-bold mb-6" data-key="whatIsGit.title">Что такое Git?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="whatIsGit.description">
+                    Git — это как машина времени для вашего кода. Он сохраняет каждое изменение, 
+                    позволяет вернуться к любой версии и работать в команде без конфликтов.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <i class="fas fa-save text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-4" data-key="whatIsGit.feature1.title">Сохраняет историю</h3>
+                    <p class="text-gray-600" data-key="whatIsGit.feature1.desc">Каждое изменение записывается с датой и автором</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <i class="fas fa-users text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-4" data-key="whatIsGit.feature2.title">Командная работа</h3>
+                    <p class="text-gray-600" data-key="whatIsGit.feature2.desc">Несколько человек могут работать над одним проектом</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+                    <i class="fas fa-code-branch text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-4" data-key="whatIsGit.feature3.title">Ветки</h3>
+                    <p class="text-gray-600" data-key="whatIsGit.feature3.desc">Создавайте параллельные версии для новых функций</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Start Section -->
+        <section id="how-to-start" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fas fa-play-circle text-6xl text-green-600 mb-6"></i>
+                <h2 class="text-4xl font-bold mb-6" data-key="howToStart.title">Как начать</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="howToStart.description">
+                    Всего 3 простых шага, чтобы начать использовать Git
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 text-green-600 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">1</div>
+                        <h3 class="text-xl font-bold" data-key="howToStart.step1.title">Скачай Git</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="howToStart.step1.desc">Перейди на git-scm.com и скачай для своей системы</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git --version</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 text-green-600 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">2</div>
+                        <h3 class="text-xl font-bold" data-key="howToStart.step2.title">Настрой профиль</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="howToStart.step2.desc">Укажи свое имя и email для коммитов</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git config --global user.name "Твое Имя"<br>git config --global user.email "email@example.com"</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 text-green-600 w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">3</div>
+                        <h3 class="text-xl font-bold" data-key="howToStart.step3.title">Создай репозиторий</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="howToStart.step3.desc">Инициализируй Git в папке с проектом</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git init</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Essential Commands Section -->
+        <section id="commands" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fas fa-terminal text-6xl text-blue-600 mb-6"></i>
+                <h2 class="text-4xl font-bold mb-6" data-key="commands.title">Самые нужные команды</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="commands.description">
+                    Эти 6 команд покроют 90% ваших потребностей в Git
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-search text-2xl text-blue-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git status</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.status.desc">Показывает текущее состояние репозитория</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git status</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-plus text-2xl text-green-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git add</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.add.desc">Добавляет файлы для коммита</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git add .<br>git add filename.txt</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-check text-2xl text-purple-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git commit</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.commit.desc">Сохраняет изменения с сообщением</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git commit -m "Добавил новую функцию"</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-upload text-2xl text-orange-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git push</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.push.desc">Отправляет изменения на сервер</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git push origin main</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-download text-2xl text-cyan-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git pull</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.pull.desc">Скачивает изменения с сервера</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git pull origin main</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-code-branch text-2xl text-red-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">git checkout</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4" data-key="commands.checkout.desc">Переключается между ветками или отменяет изменения</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git checkout -b новая-ветка<br>git checkout -- filename.txt</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real Life Examples Section -->
+        <section id="examples" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fas fa-lightbulb text-6xl text-yellow-500 mb-6"></i>
+                <h2 class="text-4xl font-bold mb-6" data-key="examples.title">Примеры из жизни</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="examples.description">
+                    Реальные ситуации и как Git поможет их решить
+                </p>
+            </div>
+            <div class="space-y-8">
+                <div class="bg-gradient-to-r from-red-50 to-red-100 p-8 rounded-2xl border-l-4 border-red-400">
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle text-3xl text-red-500 mr-6 mt-1"></i>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-red-800 mb-4" data-key="examples.problem1.title">Проблема: Сломал проект, ничего не работает!</h3>
+                            <p class="text-red-700 mb-4" data-key="examples.problem1.desc">Внес изменения, и теперь приложение крашится. Нужно быстро вернуться к рабочей версии.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2" data-key="examples.solution">Решение:</h4>
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code>git checkout -- .<br>git reset --hard HEAD</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-8 rounded-2xl border-l-4 border-blue-400">
+                    <div class="flex items-start">
+                        <i class="fas fa-rocket text-3xl text-blue-500 mr-6 mt-1"></i>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-blue-800 mb-4" data-key="examples.problem2.title">Ситуация: Начинаю работу над новой функцией</h3>
+                            <p class="text-blue-700 mb-4" data-key="examples.problem2.desc">Хочу добавить новую фичу, но не хочу портить основной код, пока не закончу.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2" data-key="examples.solution">Решение:</h4>
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code>git checkout -b новая-функция<br>git add .<br>git commit -m "Добавил новую функцию"</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-green-50 to-green-100 p-8 rounded-2xl border-l-4 border-green-400">
+                    <div class="flex items-start">
+                        <i class="fas fa-users text-3xl text-green-500 mr-6 mt-1"></i>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-green-800 mb-4" data-key="examples.problem3.title">Ситуация: Работаю в команде</h3>
+                            <p class="text-green-700 mb-4" data-key="examples.problem3.desc">Коллега внес изменения в проект. Нужно получить его обновления и поделиться своими.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2" data-key="examples.solution">Решение:</h4>
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code>git pull origin main<br>git add .<br>git commit -m "Мои изменения"<br>git push origin main</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GitHub Section -->
+        <section id="github" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fab fa-github text-6xl text-gray-800 mb-6"></i>
+                <h2 class="text-4xl font-bold mb-6" data-key="github.title">Работа с GitHub</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="github.description">
+                    GitHub — это облачное хранилище для ваших Git-репозиториев
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-upload text-blue-500 mr-4"></i>
+                        <span data-key="github.upload.title">Загрузить проект</span>
+                    </h3>
+                    <ol class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold mr-3 mt-1">1</span>
+                            <span data-key="github.upload.step1">Создайте репозиторий на GitHub</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold mr-3 mt-1">2</span>
+                            <span data-key="github.upload.step2">Подключите локальный проект:</span>
+                        </li>
+                    </ol>
+                    <div class="code-block mt-4">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git remote add origin https://github.com/username/repo.git<br>git push -u origin main</code>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-download text-green-500 mr-4"></i>
+                        <span data-key="github.clone.title">Скачать проект</span>
+                    </h3>
+                    <p class="text-gray-600 mb-4" data-key="github.clone.desc">Чтобы скачать существующий проект с GitHub:</p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <code>git clone https://github.com/username/repo.git</code>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <h4 class="font-bold text-gray-800 mb-2" data-key="github.tip.title">💡 Совет:</h4>
+                        <p class="text-gray-600 text-sm" data-key="github.tip.desc">
+                            После клонирования вы можете сразу начинать работать с проектом. 
+                            Все настройки Git уже будут готовы!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips" class="section fade-in mb-20">
+            <div class="text-center mb-12">
+                <i class="fas fa-star text-6xl text-yellow-500 mb-6"></i>
+                <h2 class="text-4xl font-bold mb-6" data-key="tips.title">Полезные советы</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="tips.description">
+                    Эти советы сделают вашу работу с Git намного эффективнее
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-green-400">
+                    <i class="fas fa-clock text-2xl text-green-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip1.title">Коммитьте чаще</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip1.desc">Лучше сделать много маленьких коммитов, чем один большой. Так проще найти ошибки.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-blue-400">
+                    <i class="fas fa-comment text-2xl text-blue-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip2.title">Пишите понятные сообщения</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip2.desc">Вместо "фикс" пишите "Исправил ошибку с авторизацией". Через месяц скажете спасибо.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-purple-400">
+                    <i class="fas fa-code-branch text-2xl text-purple-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip3.title">Используйте ветки</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip3.desc">Для каждой новой функции создавайте отдельную ветку. Это безопасно и удобно.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-red-400">
+                    <i class="fas fa-save text-2xl text-red-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip4.title">Делайте бэкапы</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip4.desc">Регулярно пушьте код на GitHub. Жесткий диск может сломаться, а GitHub — нет.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-orange-400">
+                    <i class="fas fa-eye text-2xl text-orange-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip5.title">Проверяйте статус</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip5.desc">Перед коммитом всегда запускайте git status. Убедитесь, что добавили нужные файлы.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-cyan-400">
+                    <i class="fas fa-book text-2xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-3" data-key="tips.tip6.title">Изучайте постепенно</h3>
+                    <p class="text-gray-600 text-sm" data-key="tips.tip6.desc">Начните с основных команд. Сложные функции освоите по мере необходимости.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="mb-8">
+                    <div class="footer-git-icon mb-4">
+                        <svg width="56" height="56" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="mx-auto opacity-85 hover:opacity-100 transition-all duration-400">
+                            <defs>
+                                <linearGradient id="footerMainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#6366f1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="footerBranchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.9" />
+                                </linearGradient>
+                                <filter id="footerGlow">
+                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                    <feMerge> 
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Основной круг -->
+                            <circle cx="60" cy="60" r="48" fill="url(#footerMainGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="2" filter="url(#footerGlow)"/>
+                            
+                            <!-- Git ветки -->
+                            <g stroke="url(#footerBranchGrad)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M30 35 L50 55 L30 75" opacity="0.95"/>
+                                <path d="M70 35 L90 55 L70 75" opacity="0.95"/>
+                                <line x1="50" y1="55" x2="70" y2="55" opacity="0.8" stroke-width="3"/>
+                            </g>
+                            
+                            <!-- Коммиты -->
+                            <g fill="rgba(255,255,255,0.95)">
+                                <circle cx="35" cy="85" r="3.5"/>
+                                <circle cx="60" cy="85" r="3.5"/>
+                                <circle cx="85" cy="85" r="3.5"/>
+                            </g>
+                            
+                            <!-- Соединительные линии -->
+                            <g stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="none">
+                                <line x1="38.5" y1="85" x2="56.5" y2="85"/>
+                                <line x1="63.5" y1="85" x2="81.5" y2="85"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-key="footer.title">Остались вопросы?</h3>
+                    <p class="text-gray-300 max-w-2xl mx-auto" data-key="footer.subtitle">
+                        Свяжитесь со мной в социальных сетях или изучите дополнительные материалы
+                    </p>
+                </div>
+                <!-- Author Info -->
+                <div class="mb-8 p-6 bg-gray-700 rounded-lg max-w-md mx-auto">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-2xl font-bold">
+                            MA
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2" data-key="footer.author.name">Мухаммадали Иззатуллаев</h4>
+                    <p class="text-gray-300 text-sm mb-3" data-key="footer.author.role">Разработчик • Студент • Энтузиаст программирования</p>
+                    <p class="text-gray-400 text-xs" data-key="footer.author.description">
+                        Создаю полезные ресурсы для изучения программирования и помогаю новичкам освоить IT
+                    </p>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="https://github.com/Muhammadali22072011" target="_blank" rel="noopener noreferrer" 
+                       class="bg-gray-700 hover:bg-gray-600 p-4 rounded-full transition-all transform hover:scale-110 group relative">
+                        <i class="fab fa-github text-2xl"></i>
+                        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            GitHub Profile
+                        </div>
+                    </a>
+                    <a href="https://t.me/zimdevuz" target="_blank" rel="noopener noreferrer"
+                       class="bg-gray-700 hover:bg-blue-500 p-4 rounded-full transition-all transform hover:scale-110 group relative">
+                        <i class="fab fa-telegram text-2xl"></i>
+                        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            @zimdevuz
+                        </div>
+                    </a>
+                    <a href="mailto:muhammadaliizzatullaev914@gmail.com" 
+                       class="bg-gray-700 hover:bg-red-500 p-4 rounded-full transition-all transform hover:scale-110 group relative">
+                        <i class="fas fa-envelope text-2xl"></i>
+                        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            Email мне
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhammadali-izzatullaev" target="_blank" rel="noopener noreferrer"
+                       class="bg-gray-700 hover:bg-blue-600 p-4 rounded-full transition-all transform hover:scale-110 group relative">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            LinkedIn
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Additional Links -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8 text-sm">
+                    <div>
+                        <h5 class="font-bold mb-3 text-purple-400" data-key="footer.resources.title">Полезные ресурсы</h5>
+                        <ul class="space-y-2">
+                            <li><a href="https://git-scm.com/doc" target="_blank" class="text-gray-300 hover:text-white transition-colors" data-key="footer.resources.git_docs">Официальная документация Git</a></li>
+                            <li><a href="https://github.com" target="_blank" class="text-gray-300 hover:text-white transition-colors">GitHub</a></li>
+                            <li><a href="https://learngitbranching.js.org" target="_blank" class="text-gray-300 hover:text-white transition-colors" data-key="footer.resources.interactive">Интерактивное изучение Git</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-3 text-blue-400" data-key="footer.about.title">О проекте</h5>
+                        <ul class="space-y-2">
+                            <li><span class="text-gray-300" data-key="footer.about.created">Создано в 2025</span></li>
+                            <li><span class="text-gray-300" data-key="footer.about.purpose">Для изучающих Git</span></li>
+                            <li><span class="text-gray-300" data-key="footer.about.languages">3 языка поддержки</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-3 text-green-400" data-key="footer.support.title">Поддержка</h5>
+                        <ul class="space-y-2">
+                            <li><a href="https://github.com/Muhammadali22072011" target="_blank" class="text-gray-300 hover:text-white transition-colors" data-key="footer.support.issues">Сообщить об ошибке</a></li>
+                            <li><a href="https://t.me/zimdevuz" target="_blank" class="text-gray-300 hover:text-white transition-colors" data-key="footer.support.suggestions">Предложить улучшение</a></li>
+                            <li><span class="text-gray-300" data-key="footer.support.feedback">Обратная связь приветствуется</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 mb-2" data-key="footer.copyright">
+                        © 2025 Git за 5 минут. Сделано с ❤️ для изучающих программирование.
+                    </p>
+                    <p class="text-gray-500 text-sm" data-key="footer.author_credit">
+                        Разработано Мухаммадали Иззатуллаевым • Узбекистан, Навои
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
